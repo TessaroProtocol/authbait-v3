@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuthBait V3 — Out Now</title>
+<meta name="description" content="AuthBait V3 is officially out. Lifetime access, regular updates, direct support. For authorized security testing only.">
+<style>
+  :root{
+    --bg:#08090d; --panel:#0e1016; --panel2:#131722; --line:#1f2430;
+    --txt:#e7e9ee; --muted:#8b93a7; --acc:#39ff88; --acc2:#12b76a; --warn:#ffb020;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  a{color:var(--acc);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(8,9,13,.82);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.02em;font-size:17px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+  nav.links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+  nav.links a{color:var(--muted)}
+  nav.links a:hover{color:var(--txt);text-decoration:none}
+
+  .hero{padding:84px 0 62px;text-align:center;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:-40% 20% auto;height:520px;background:radial-gradient(ellipse at center,rgba(57,255,136,.16),transparent 62%);filter:blur(30px);pointer-events:none}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(57,255,136,.35);background:rgba(57,255,136,.08);color:var(--acc);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+  h1{font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-.035em;margin:22px 0 0;font-weight:800}
+  h1 .v3{color:var(--acc)}
+  .sub{color:var(--muted);font-size:19px;max-width:640px;margin:18px auto 0}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .btn{display:inline-block;padding:13px 26px;border-radius:10px;font-weight:700;font-size:15px;border:1px solid transparent;transition:.18s transform,.18s background}
+  .btn:hover{transform:translateY(-2px);text-decoration:none}
+  .btn.p{background:linear-gradient(180deg,var(--acc),var(--acc2));color:#04170d;box-shadow:0 8px 28px rgba(57,255,136,.22)}
+  .btn.g{border-color:var(--line);background:var(--panel);color:var(--txt)}
+  .meta{color:var(--muted);font-size:14px;margin-top:18px}
+
+  .video{margin:0 auto 74px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);max-width:900px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .video .bar{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--panel2)}
+  .video .bar i{width:10px;height:10px;border-radius:50%;background:#2c3240;display:block}
+  .video .bar span{margin-left:8px;color:var(--muted);font-size:13px}
+  .video .slot{padding:34px 22px;text-align:center;color:var(--muted);font-size:14px}
+  .video .slot b{display:block;color:var(--txt);font-size:16px;margin-bottom:8px}
+
+  section{padding:66px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.025em;margin-bottom:12px}
+  .lead{color:var(--muted);max-width:640px}
+  .grid{display:grid;gap:16px;margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(268px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;transition:.18s border-color,.18s transform}
+  .card:hover{border-color:rgba(57,255,136,.4);transform:translateY(-3px)}
+  .card h3{font-size:16.5px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14.5px}
+  .ico{font-size:20px;margin-bottom:12px;display:block}
+
+  .price{max-width:460px;margin:36px auto 0;background:linear-gradient(180deg,var(--panel),#0b0d12);border:1px solid rgba(57,255,136,.3);border-radius:18px;padding:34px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .price .amt{font-size:52px;font-weight:800;letter-spacing:-.04em;color:var(--acc)}
+  .price .amt span{font-size:20px;color:var(--muted);font-weight:600}
+  .price ul{list-style:none;text-align:left;margin:24px 0 26px;display:grid;gap:11px}
+  .price li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:15px}
+  .price li:before{content:"OK";color:var(--acc);font-weight:800;font-size:12px}
+
+  .note{border-left:3px solid var(--warn);background:rgba(255,176,32,.06);padding:16px 18px;border-radius:0 10px 10px 0;margin-top:28px;color:var(--muted);font-size:14.5px}
+  .note b{color:var(--warn)}
+
+  footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14px;text-align:center}
+  footer .mono{color:var(--txt)}
+  .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12.5px;margin:0 5px}
+  @media(max-width:640px){nav.links{display:none}.hero{padding:56px 0 44px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="dot"></span> AuthBait <span style="color:var(--acc)">V3</span></div>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="#showcase">Showcase</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#buy">Buy</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <span class="pill">Now available</span>
+    <h1>AuthBait <span class="v3">V3</span> is out</h1>
+    <p class="sub">The latest generation of AuthBait is live — rebuilt, faster, and packed with new capabilities. More updates and improvements are already on the way.</p>
+    <div class="cta">
+      <a class="btn p" href="#pricing">Get V3 — $114</a>
+      <a class="btn g" href="#showcase">Watch the showcase</a>
+    </div>
+    <p class="meta">One-time payment · Lifetime access · Regular updates &amp; bug fixes · Direct support</p>
+  </div>
+
+  <div class="video" id="showcase">
+    <div class="bar"><i></i><i></i><i></i><span>showcase · AuthBait V3</span></div>
+    <div class="slot">
+      <b>Feature showcase video</b>
+      Drop the V3 showcase MP4 in <code>assets/showcase.mp4</code> and it will play here automatically.
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>What's new in V3</h2>
+    <p class="lead">A ground-up refresh of the core engine, with a new operator workflow and a cleaner live panel.</p>
+    <div class="grid">
+      <div class="card"><span class="ico">Zap</span><h3>Faster core engine</h3><p>Rewritten task pipeline with lower latency and steadier resource use across long sessions.</p></div>
+      <div class="card"><span class="ico">Screen</span><h3>Redesigned live panel</h3><p>One unified view of sessions, events and results — no more jumping between screens.</p></div>
+      <div class="card"><span class="ico">Blocks</span><h3>Modular workflow</h3><p>Every stage of the run is a toggleable module, so you enable only what the job needs.</p></div>
+      <div class="card"><span class="ico">Refresh</span><h3>Improved reliability</h3><p>Automatic retries and better error recovery mean fewer dropped runs and cleaner logs.</p></div>
+      <div class="card"><span class="ico">Chart</span><h3>Export &amp; reporting</h3><p>Pull structured results out for reporting, triage or piping into your own tooling.</p></div>
+      <div class="card"><span class="ico">Wrench</span><h3>Developer-friendly</h3><p>Cleaner config, sane defaults and a predictable CLI that fits a terminal-first workflow.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Simple, one-time pricing</h2>
+    <p class="lead">Pay once. Keep it. Get every future update at no extra cost.</p>
+    <div class="price">
+      <div class="amt">$114 <span>USD · one-time</span></div>
+      <ul>
+        <li>Lifetime access to AuthBait V3</li>
+        <li>Regular updates &amp; bug fixes</li>
+        <li>Direct support from the developer</li>
+        <li>Consideration for feature requests</li>
+        <li>Free V3 upgrade if you already purchased</li>
+      </ul>
+      <a class="btn p" id="buy" href="https://t.me/CCCCCCCCCCCCCCCCCCCCCCCCCCCCC00">DM to buy</a>
+      <p class="meta" style="margin-top:16px">Already purchased an earlier version? DM for your <b>FREE V3 upgrade</b>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="note">
+      <b>Authorized use only.</b> AuthBait is a security-testing tool. Use it exclusively on systems you own or have explicit written authorization to test. Unauthorized use is illegal in most jurisdictions. The vendor supports engagements only, with proof of scope on request.
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><span class="mono">AuthBait V3</span> — released 2026</div>
+    <div style="margin-top:10px">
+      <span class="tag">Lifetime access</span>
+      <span class="tag">Free V3 upgrade</span>
+      <span class="tag">Direct support</span>
+    </div>
+    <div style="margin-top:14px">Questions or purchase: <a href="https://t.me/CCCCCCCCCCCCCCCCCCCCCCCCCCCCC00">@CCCCCCCCCCCCCCCCCCCCCCCCCCCCC00</a></div>
+  </div>
+</footer>
+
+<script>
+  // Place the showcase video once assets/showcase.mp4 exists.
+  const slot = document.querySelector('.video .slot');
+  fetch('assets/showcase.mp4', {method:'HEAD'}).then(function(r){
+    if (!r.ok) { console.warn('No showcase video at assets/showcase.mp4'); return; }
+    const v = document.createElement('video');
+    v.src = 'assets/showcase.mp4';
+    v.controls = true; v.preload = 'metadata'; v.playsInline = true;
+    v.style.width = '100%'; v.style.display = 'block';
+    slot.replaceWith(v);
+  }).catch(function(){});
+</script>
+</body>
+</html>
